@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salcă Denis-Vlad — Digital Artist</title>
+  <meta name="description" content="Portfolio of Salcă Denis-Vlad: YouTube creator, 3D artist, UI/UX designer, Video Editor and AI artist.">
+  <!-- Social preview (shown when the link is pasted in LinkedIn, WhatsApp, etc.) -->
+  <meta property="og:title" content="Salcă Denis-Vlad — Digital Artist">
+  <meta property="og:description" content="YouTube 160K+ · Blender · Figma · Video editing · Midjourney">
+  <meta property="og:image" content="images/og-cover.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       THEME — Studio Dark. Change colors here and the whole site follows.
+       ============================================================ */
+    :root {
+      --bg: #0E0E10;
+      --panel: #1A1A1F;
+      --panel-2: #222228;
+      --line: #2C2C34;
+      --text: #F2F2F2;
+      --muted: #9A9AA6;
+      --accent: #8B5CF6;
+      --accent-soft: rgba(139, 92, 246, .14);
+      --radius: 18px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    /* Jump links land below the sticky header instead of under it */
+    [id] { scroll-margin-top: 88px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Header ---------- */
+    header.top {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(14, 14, 16, .8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-weight: 800; letter-spacing: -.02em; font-size: 18px; }
+    .logo span { color: var(--accent); }
+    nav.links { display: flex; gap: 28px; font-size: 14px; color: var(--muted); }
+    nav.links a:hover { color: var(--text); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 999px;
+      font-weight: 600; font-size: 14px;
+      border: 1px solid var(--line);
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--muted); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #7C4DEB; }
+    .btn svg { width: 16px; height: 16px; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 96px 0 72px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600; color: #22C55E;
+      background: rgba(34,197,94,.14); padding: 6px 12px; border-radius: 999px;
+      margin-bottom: 24px;
+    }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #22C55E; animation: pulse 2s ease-out infinite; }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(34,197,94,.6); }
+      70%  { box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+      100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+    }
+    @media (prefers-reduced-motion: reduce) { .eyebrow::before { animation: none; box-shadow: 0 0 0 3px rgba(34,197,94,.25); } }
+    .hero h1 {
+      font-size: clamp(40px, 6.5vw, 76px);
+      line-height: 1.02; letter-spacing: -.035em; font-weight: 800;
+      max-width: 14ch;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero h1.roles { max-width: none; }
+    .hero h1.roles span { display: flex; align-items: center; gap: .32em; }
+    .hero h1.roles i {
+      display: inline-block; width: .09em; height: .72em; border-radius: 99px;
+      background: var(--accent); opacity: .55; transform: translateY(.04em);
+    }
+    .hero p.lead { margin-top: 24px; font-size: 18px; color: var(--muted); max-width: 56ch; }
+    .hero .actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ---------- Section heading ---------- */
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .section-head h2 { font-size: 32px; letter-spacing: -.025em; font-weight: 800; }
+    .section-head p { color: var(--muted); font-size: 15px; max-width: 46ch; }
+
+    /* ---------- Card grid ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-bottom: 96px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex; flex-direction: column; gap: 18px;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: #3D3D48; transform: translateY(-2px); }
+    .card.wide { grid-column: span 2; }
+    .card.full { grid-column: 1 / -1; }
+    .grid { grid-auto-flow: dense; }
+
+    /* Unity project tiles */
+    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .project {
+      display: flex; flex-direction: column; gap: 12px;
+      background: var(--panel-2); border: 1px solid var(--line);
+      border-radius: 14px; padding: 12px;
+      transition: border-color .2s;
+    }
+    .project:hover { border-color: var(--accent); }
+    .project .thumb { aspect-ratio: 16 / 9; }
+    .project .name { font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; }
+    .project .name span { color: var(--muted); }
+    .project .meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chips em { font-style: normal; font-size: 11px; color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 999px; }
+
+    /* ArtStation artwork rows (Blender card) */
+    .artworks { display: flex; flex-direction: column; gap: 10px; }
+    .artwork {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--panel-2); border: 1px solid var(--line);
+      border-radius: 14px; padding: 10px;
+      transition: border-color .2s;
+    }
+    .artwork:hover { border-color: var(--accent); }
+    .artwork .thumb { width: 88px; flex: none; border-radius: 10px; }
+    .artwork .name { font-weight: 600; font-size: 15px; }
+    .artwork .meta { font-size: 13px; color: var(--muted); }
+    .artwork .arrow { margin-left: auto; color: var(--muted); padding-right: 6px; }
+
+    /* ---------- Socials (personal social media portfolio) ---------- */
+    .socials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .profile {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 22px;
+      display: flex; flex-direction: column; gap: 18px;
+      transition: border-color .2s, transform .2s;
+    }
+    .profile:hover { border-color: #3D3D48; transform: translateY(-2px); }
+    /* Inside the work grid the profiles are inner tiles, like the Unity projects */
+    .card .profile { background: var(--panel-2); border-radius: 14px; padding: 16px; gap: 14px; }
+    .card .profile:hover { transform: none; border-color: var(--accent); }
+    .profile-head { display: flex; align-items: center; gap: 14px; }
+    .profile-head .avatar { width: 56px; height: 56px; font-size: 20px; }
+    .profile-head .who { min-width: 0; }
+    .profile-head .who b { display: block; font-size: 16px; }
+    .profile-head .who span { font-size: 13px; color: var(--muted); }
+    .profile-head .net {
+      margin-left: auto; width: 36px; height: 36px; border-radius: 10px; flex: none;
+      display: grid; place-items: center;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .profile-head .net svg { width: 18px; height: 18px; }
+    .profile .bio { font-size: 14px; color: var(--muted); }
+    .profile-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    }
+    .profile-stats div { padding: 10px 12px; border-right: 1px solid var(--line); }
+    .profile-stats div:last-child { border-right: 0; }
+    .profile-stats b { display: block; font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+    .profile-stats span { font-size: 11.5px; color: var(--muted); }
+    /* Post previews: portrait for TikTok, square for Instagram, 16:9 for YouTube */
+    .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .posts .thumb { border-radius: 10px; }
+    .posts.tall .thumb { aspect-ratio: 9 / 16; }
+    .posts.square .thumb { aspect-ratio: 1 / 1; }
+    .posts.wide-posts { grid-template-columns: 1fr 1fr; }
+    .posts.wide-posts .thumb { aspect-ratio: 16 / 9; }
+    .posts.wide-posts .thumb:first-child { grid-column: 1 / -1; }
+    .posts a.thumb:hover { border-color: var(--accent); }
+    /* Video tiles: image preview with a play icon, links to the video */
+    .thumb.play { cursor: pointer; background: linear-gradient(160deg, #3B1F7A, #16161B 70%); }
+    .thumb.play::after { content: none; }
+    .play-btn {
+      position: absolute; inset: 0; margin: auto; z-index: 2;
+      width: 44px; height: 44px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: rgba(255,255,255,.14); backdrop-filter: blur(6px); color: #fff;
+      border: 1px solid rgba(255,255,255,.25);
+      transition: transform .2s, background .2s;
+    }
+    .play-btn svg { width: 20px; height: 20px; margin-left: 2px; }
+    .thumb.play:hover .play-btn { transform: scale(1.1); background: var(--accent); }
+
+    .profile .btn { justify-content: center; margin-top: auto; }
+
+    .card-top { display: flex; align-items: center; justify-content: space-between; }
+    .tag {
+      font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+      color: var(--muted);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .tag i {
+      width: 30px; height: 30px; border-radius: 9px;
+      display: grid; place-items: center;
+      background: var(--accent-soft); color: var(--accent);
+      font-style: normal;
+    }
+    .tag i svg { width: 16px; height: 16px; }
+    .platform { font-size: 12px; color: var(--muted); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; }
+
+    .card h3 { font-size: 22px; letter-spacing: -.02em; font-weight: 700; }
+    .card p.desc { color: var(--muted); font-size: 14.5px; margin-top: 6px; }
+
+    /* Preview thumbnails. Put your images in /images — until then a placeholder shows. */
+    .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .thumb {
+      position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(139,92,246,.22), rgba(139,92,246,0) 60%),
+        var(--panel-2);
+      border: 1px solid var(--line);
+    }
+    .thumb.video { aspect-ratio: 16 / 9; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; transition: transform .4s; }
+    .card:hover .thumb img { transform: scale(1.04); }
+    .thumb::after {
+      content: attr(data-label);
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-size: 11px; color: var(--muted); text-align: center; padding: 8px;
+    }
+
+    .card .more { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+    /* Preview rows that grow to fill the card when a neighbouring card is taller */
+    @media (min-width: 641px) {
+      .thumbs.fill { flex: 1; align-content: stretch; }
+      .thumbs.fill .thumb { aspect-ratio: auto; min-height: 100px; }
+    }
+
+    /* YouTube channel rows */
+    .channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .channel {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--panel-2); border: 1px solid var(--line);
+      border-radius: 14px; padding: 14px;
+      transition: border-color .2s;
+    }
+    .channel:hover { border-color: var(--accent); }
+    .avatar {
+      width: 48px; height: 48px; border-radius: 50%; flex: none; overflow: hidden;
+      background: linear-gradient(135deg, var(--accent), #3B1F7A);
+      display: grid; place-items: center; font-weight: 800;
+    }
+    .avatar { position: relative; }
+    .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .channel .name { font-weight: 600; font-size: 15px; }
+    .channel .subs { font-size: 13px; color: var(--muted); }
+    .channel .arrow { margin-left: auto; color: var(--muted); }
+
+    .big-number { display: flex; align-items: baseline; gap: 12px; }
+    .big-number b { font-size: 56px; line-height: 1; font-weight: 800; letter-spacing: -.04em; color: var(--accent); }
+    .big-number span { color: var(--muted); font-size: 15px; }
+
+    /* ---------- Contact ---------- */
+    .contact {
+      border-top: 1px solid var(--line);
+      padding: 80px 0;
+      text-align: center;
+    }
+    .contact h2 { font-size: clamp(30px, 4.5vw, 48px); letter-spacing: -.03em; font-weight: 800; }
+    .contact p { color: var(--muted); margin: 14px auto 32px; max-width: 48ch; }
+    .contact .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 0 40px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .card.wide { grid-column: span 2; }
+      .projects { grid-template-columns: repeat(2, 1fr); }
+      .thumbs.showcase { grid-template-columns: 1fr 1fr; }
+      .thumbs.showcase .thumb { aspect-ratio: 16 / 10; }
+      .thumbs.showcase .thumb:first-child { grid-column: 1 / -1; }
+      .socials { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .card .profile { padding: 12px; }
+      .profile-head .avatar { width: 40px; height: 40px; }
+      .profile-head .net { display: none; }
+      .profile-head .who b { font-size: 14px; overflow-wrap: anywhere; }
+      .profile-stats div { padding: 8px; min-width: 0; }
+      .profile-stats b { font-size: 15px; }
+      .profile-stats span { font-size: 10.5px; }
+      .profile .btn { padding: 10px 12px; font-size: 13px; }
+    }
+    @media (max-width: 640px) {
+      nav.links { display: none; }
+      .hero { padding: 64px 0 48px; }
+      .grid { grid-template-columns: 1fr; }
+      .card.wide { grid-column: span 1; }
+      .channels { grid-template-columns: 1fr; }
+      .projects, .socials { grid-template-columns: 1fr; }
+      .section-head { flex-direction: column; align-items: start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER — replace "Your Name" and the email.
+       ============================================================ -->
+  <header class="top">
+    <div class="wrap">
+      <a href="#" class="logo">Salcă Denis-Vlad<span>.</span></a>
+      <nav class="links">
+        <a href="#work">Work</a>
+        <a href="#youtube">YouTube</a>
+        <a href="#unity">Unity</a>
+        <a href="#design">Design</a>
+        <a href="#socials">Socials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="mailto:salcadenis18@gmail.com" class="btn">Get in touch</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         HERO — your name, title, one or two lines about you.
+         ============================================================ -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Available for work</div>
+        <!-- One role per line. The <i> bars are the "|" separators; <em> is purple. -->
+        <h1 class="roles">
+          <span>Video Editor<i aria-hidden="true"></i></span>
+          <span>Content Creator<i aria-hidden="true"></i></span>
+          <span><em>Digital Artist</em></span>
+        </h1>
+        <p class="lead">
+          I'm Salcă Denis-Vlad - a YouTube creator with 160K+ subscribers, 3D artist in Blender,
+          UI/UX designer in Figma, video editor and AI image maker. 
+        </p>
+        <div class="actions">
+          <a href="#work" class="btn primary">
+            See my work
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+          <!-- Put your CV PDF in the folder as cv.pdf -->
+          <a href="cv.pdf" class="btn" download>
+            Download CV
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         WORK — the 5 cards. Each card: title, description,
+         3 preview images, and button(s) to the platform.
+         Images go in /images with the file names shown below.
+         ============================================================ -->
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Selected work</h2>
+        </div>
+
+        <div class="grid">
+
+          <!-- 1. YOUTUBE (wide card) -->
+          <article class="card wide" id="youtube">
+            <div class="card-top">
+              <span class="tag"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.7 3.1-5.7 3.1z"/></svg></i>Content creation</span>
+              <span class="platform">YouTube</span>
+            </div>
+            <div class="big-number">
+              <b>160K+</b>
+              <span>subscribers across my channels</span>
+            </div>
+            <div class="channels">
+              <!-- Channel 1 -->
+              <a class="channel" href="https://www.youtube.com/channel/UC9uJWKisdLINOLAVyVudu0Q" target="_blank" rel="noopener">
+                <div class="avatar"><img src="images/aurora.heaven.jpg" alt="aurora.heaven channel avatar" onerror="this.remove()">A</div>
+                <div>
+                  <div class="name">aurora.heaven</div>
+                  <div class="subs">76.8K subscribers · Dreamcore music &amp; 3D visuals</div>
+                </div>
+                <span class="arrow">↗</span>
+              </a>
+              <!-- Channel 2 -->
+              <a class="channel" href="https://www.youtube.com/@dream.surfer69" target="_blank" rel="noopener">
+                <div class="avatar"><img src="images/dream.surfer.jpg" alt="dream.surfer channel avatar" onerror="this.remove()">D</div>
+                <div>
+                  <div class="name">dream.surfer</div>
+                  <div class="subs">17.4K subscribers · Retro ambient &amp; vaporwave mixes</div>
+                </div>
+                <span class="arrow">↗</span>
+              </a>
+              <!-- Channel 3 -->
+              <a class="channel" href="https://www.youtube.com/@lostpoly18-n3m" target="_blank" rel="noopener">
+                <div class="avatar"><img src="images/lost.poly.jpg" alt="Lost Poly channel avatar" onerror="this.remove()">L</div>
+                <div>
+                  <div class="name">Lost Poly</div>
+                  <div class="subs">1.6K subscribers · PS1 low poly horror ambient</div>
+                </div>
+                <span class="arrow">↗</span>
+              </a>
+              <!-- Copy an <a class="channel"> block above to add more channels -->
+            </div>
+            <div class="thumbs">
+              <!-- Video previews: YouTube thumbnail, click opens the video. To change one, replace the video ID in both links. -->
+              <a class="thumb video play" href="https://www.youtube.com/watch?v=n0n6fqKaie4" target="_blank" rel="noopener" aria-label="Watch on YouTube">
+                <img src="https://i.ytimg.com/vi/n0n6fqKaie4/maxresdefault.jpg" alt="a memory you can't wake up from - Dreamcore vibes with 3D visuals (aurora.heaven)" onerror="this.remove()">
+                <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+              </a>
+              <a class="thumb video play" href="https://www.youtube.com/watch?v=0doATM2dsO8" target="_blank" rel="noopener" aria-label="Watch on YouTube">
+                <img src="https://i.ytimg.com/vi/0doATM2dsO8/maxresdefault.jpg" alt="PEACE AFTER HOURS (dream.surfer)" onerror="this.remove()">
+                <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+              </a>
+              <a class="thumb video play" href="https://www.youtube.com/watch?v=QCUIxF9V1d0" target="_blank" rel="noopener" aria-label="Watch on YouTube">
+                <img src="https://i.ytimg.com/vi/QCUIxF9V1d0/maxresdefault.jpg" alt="DIGITAL DECAY - 1990s PS1 low poly horror ambient (Lost Poly)" onerror="this.remove()">
+                <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. VIDEO EDITING -->
+          <article class="card">
+            <div class="card-top">
+              <span class="tag"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3z"/></svg></i>Video editing</span>
+              <span class="platform">TikTok</span>
+            </div>
+            <div>
+              <h3>Edited clips</h3>
+              <p class="desc">Showreel and client edits - pacing, motion graphics, color and sound.</p>
+            </div>
+            <div class="thumbs posts tall fill">
+              <!-- Edited clips: each shows images/edit-N.jpg, click opens the video on TikTok. -->
+              <a class="thumb play" data-label="edit-1.jpg" href="https://www.tiktok.com/@balvertransport/video/7712150994636901654" target="_blank" rel="noopener" aria-label="Watch on TikTok">
+                <img src="images/edit-1.jpg" alt="Edited clip for Balver Transport" onerror="this.remove()">
+                <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+              </a>
+              <a class="thumb play" data-label="edit-2.jpg" href="https://www.tiktok.com/@rosa.cluj/video/7551068759746727190" target="_blank" rel="noopener" aria-label="Watch on TikTok">
+                <img src="images/edit-2.jpg" alt="Edited clip for ROSA Cluj" onerror="this.remove()">
+                <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+              </a>
+              <a class="thumb play" data-label="edit-3.jpg" href="https://www.tiktok.com/@annabella_retail/video/7562201357113937174" target="_blank" rel="noopener" aria-label="Watch on TikTok">
+                <img src="images/edit-3.jpg" alt="Edited clip for Annabella" onerror="this.remove()">
+                <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+              </a>
+            </div>
+            <div class="more">
+              <!-- Linktree with client work -->
+              <a href="https://linktr.ee/salcadenisvlad18" target="_blank" rel="noopener" class="btn primary">Client portfolio ↗</a>
+            </div>
+          </article>
+
+          <!-- SOCIAL MEDIA (full-width card) — personal pages.
+               Each profile: avatar, handle, bio, 3 stats, 3 post previews, follow button. -->
+          <article class="card full" id="socials">
+            <div class="card-top">
+              <span class="tag"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i>Social media</span>
+              <span class="platform">TikTok · Instagram · YouTube</span>
+            </div>
+            <div>
+              <h3>My social media</h3>
+              <p class="desc">My personal pages - perfume reviews, life style stuff and everyday content.</p>
+            </div>
+            <div class="socials">
+
+              <!-- TIKTOK -->
+              <article class="profile">
+                <div class="profile-head">
+                  <div class="avatar"><img src="images/Salca%20Denis.jpg" alt="Salcă Denis" onerror="this.remove()">D</div>
+                  <div class="who"><b>@denis.salca</b><span>TikTok</span></div>
+                  <div class="net"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.3v13.2a2.8 2.8 0 1 1-2.8-2.8c.3 0 .6 0 .8.1V9.1a6.2 6.2 0 1 0 5.3 6.1V8.6a8 8 0 0 0 4.4 1.3V6.6A4.5 4.5 0 0 1 16.6 2z"/></svg></div>
+                </div>
+                <p class="bio">Perfume reviews and everyday short videos.</p>
+                <div class="profile-stats">
+                  <div><b>1.2K</b><span>Followers</span></div>
+                  <div><b>49.6K</b><span>Likes</span></div>
+                  <div><b>118</b><span>Following</span></div>
+                </div>
+                <div class="posts tall">
+                  <!-- Video previews: each shows images/tiktok-N.jpg, click opens that video on TikTok. -->
+                  <a class="thumb play" href="https://www.tiktok.com/@denis.salca/video/7679339417772756246" target="_blank" rel="noopener" aria-label="Watch on TikTok">
+                    <img src="images/tiktok-1.jpg" alt="TikTok video by @denis.salca" onerror="this.remove()">
+                    <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                  </a>
+                  <a class="thumb play" href="https://www.tiktok.com/@denis.salca/video/7716860047535475990" target="_blank" rel="noopener" aria-label="Watch on TikTok">
+                    <img src="images/tiktok-2.jpg" alt="TikTok video: thank you @The Soviet" onerror="this.remove()">
+                    <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                  </a>
+                  <a class="thumb play" href="https://www.tiktok.com/@denis.salca/video/7711274315626433814" target="_blank" rel="noopener" aria-label="Watch on TikTok">
+                    <img src="images/tiktok-3.jpg" alt="TikTok video: parfumuri safe de dat cadou" onerror="this.remove()">
+                    <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                  </a>
+                </div>
+                <a href="https://www.tiktok.com/@denis.salca" target="_blank" rel="noopener" class="btn primary">Follow on TikTok ↗</a>
+              </article>
+
+              <!-- INSTAGRAM -->
+              <article class="profile">
+                <div class="profile-head">
+                  <div class="avatar"><img src="images/Salca%20Denis.jpg" alt="Salcă Denis" onerror="this.remove()">D</div>
+                  <div class="who"><b>@denis.salca</b><span>Instagram</span></div>
+                  <div class="net"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+                </div>
+                <p class="bio">Photos and everyday moments.</p>
+                <div class="profile-stats">
+                  <div><b>619</b><span>Followers</span></div>
+                  <div><b>123</b><span>Posts</span></div>
+                  <div><b>407</b><span>Following</span></div>
+                </div>
+                <div class="posts tall">
+                  <!-- Reel previews: each shows images/ig-N.jpg, click opens that reel on Instagram. -->
+                  <a class="thumb play" href="https://www.instagram.com/reel/DeWE34mk7dS/" target="_blank" rel="noopener" aria-label="Watch on Instagram">
+                    <img src="images/ig-1.jpg" alt="Instagram reel: ținută dedicată gestiunii reziduale" onerror="this.remove()">
+                    <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                  </a>
+                  <a class="thumb play" href="https://www.instagram.com/reel/DgModFthGiM/" target="_blank" rel="noopener" aria-label="Watch on Instagram">
+                    <img src="images/ig-2.jpg" alt="Instagram reel: și mai multe parfumuri cu o singură notă" onerror="this.remove()">
+                    <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                  </a>
+                  <a class="thumb play" href="https://www.instagram.com/reel/DebOjZdGM4S/" target="_blank" rel="noopener" aria-label="Watch on Instagram">
+                    <img src="images/ig-3.jpg" alt="Instagram reel: some sneakers" onerror="this.remove()">
+                    <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                  </a>
+                </div>
+                <a href="https://www.instagram.com/denis.salca/" target="_blank" rel="noopener" class="btn primary">Follow on Instagram ↗</a>
+              </article>
+
+              <!-- YOUTUBE (personal) -->
+              <article class="profile">
+                <div class="profile-head">
+                  <div class="avatar"><img src="images/Salca%20Denis.jpg" alt="Salcă Denis" onerror="this.remove()">D</div>
+                  <div class="who"><b>@salcadenis1803</b><span>YouTube · personal</span></div>
+                  <div class="net"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.7 3.1-5.7 3.1z"/></svg></div>
+                </div>
+                <p class="bio">Perfume reviews and recommendations as Shorts.</p>
+                <div class="profile-stats">
+                  <div><b>82</b><span>Subscribers</span></div>
+                  <div><b>120</b><span>Videos</span></div>
+                  <div><b>1.2K</b><span>Top views</span></div>
+                </div>
+                <div class="posts tall">
+                  <a class="thumb play" href="https://www.youtube.com/shorts/5PBjvH1dwIY" target="_blank" rel="noopener" aria-label="Watch on YouTube">
+                    <img src="https://i.ytimg.com/vi/5PBjvH1dwIY/oar2.jpg" alt="Parfumuri ce n-au voie să-ți lipsească în decembrie" onerror="this.remove()">
+                    <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                  </a>
+                  <a class="thumb play" href="https://www.youtube.com/shorts/LkOn755tXGk" target="_blank" rel="noopener" aria-label="Watch on YouTube">
+                    <img src="https://i.ytimg.com/vi/LkOn755tXGk/oar2.jpg" alt="Parfumuri ce nu ar trebui să existe" onerror="this.remove()">
+                    <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                  </a>
+                  <a class="thumb play" href="https://www.youtube.com/shorts/Rxh1wH_wUqY" target="_blank" rel="noopener" aria-label="Watch on YouTube">
+                    <img src="https://i.ytimg.com/vi/Rxh1wH_wUqY/oar2.jpg" alt="Parfumuri cu note de cola" onerror="this.remove()">
+                    <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                  </a>
+                </div>
+                <a href="https://www.youtube.com/@salcadenis1803" target="_blank" rel="noopener" class="btn primary">Subscribe on YouTube ↗</a>
+              </article>
+
+            </div>
+          </article>
+
+          <!-- UNITY 3D (full-width card) — one tile per game/project.
+               Copy a <a class="project"> block to add more. -->
+          <article class="card full" id="unity">
+            <div class="card-top">
+              <span class="tag"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></svg></i>Game development</span>
+              <span class="platform">itch.io</span>
+            </div>
+            <div>
+              <h3>Unity 3D projects</h3>
+              <p class="desc">Games and interactive scenes built in Unity  gameplay, level design and C# scripting.</p>
+            </div>
+            <div class="projects">
+              <!-- Covers load from itch.io. To host them yourself, save them as
+                   images/unity-1.jpg etc. and change the src below. -->
+              <!-- Project 1 -->
+              <a class="project" href="https://salcadenis18.itch.io/liminal-escape" target="_blank" rel="noopener">
+                <div class="thumb" data-label="images/unity-1.jpg"><img src="https://img.itch.zone/aW1nLzEyMDkwNzQyLnBuZw==/315x250%23c/P0DJoK.png" alt="Liminal Escape cover" onerror="this.remove()"></div>
+                <div>
+                  <div class="name">Liminal Escape <span>↗</span></div>
+                  <div class="meta">Horror puzzle demo, PS1-era style, full of environment interaction.</div>
+                  <div class="chips"><em>Unity</em><em>Puzzle</em><em>Horror</em><em>Retro</em></div>
+                </div>
+              </a>
+              <!-- Project 2 -->
+              <a class="project" href="https://salcadenis18.itch.io/drift-rush" target="_blank" rel="noopener">
+                <div class="thumb" data-label="images/unity-2.jpg"><img src="https://img.itch.zone/aW1nLzEyMTAxNzMzLnBuZw==/315x250%23c/g9vQIV.png" alt="Drift Rush cover" onerror="this.remove()"></div>
+                <div>
+                  <div class="name">Drift Rush <span>↗</span></div>
+                  <div class="meta">Low-poly racing game: drift through 20 levels of different aesthetics.</div>
+                  <div class="chips"><em>Unity</em><em>Racing</em><em>Low-poly</em><em>Windows</em></div>
+                </div>
+              </a>
+              <!-- Project 3 -->
+              <a class="project" href="https://salcadenis18.itch.io/all-red" target="_blank" rel="noopener">
+                <div class="thumb" data-label="images/unity-3.jpg"><img src="https://img.itch.zone/aW1nLzE0NjMwOTM5LnBuZw==/315x250%23c/XRTU7t.png" alt="All Red cover" onerror="this.remove()"></div>
+                <div>
+                  <div class="name">All Red <span>↗</span></div>
+                  <div class="meta">3D puzzle game, released on itch.io for Windows.</div>
+                  <div class="chips"><em>Unity</em><em>Puzzle</em><em>3D</em><em>Windows</em></div>
+                </div>
+              </a>
+            </div>
+            <div class="more">
+              <a href="https://salcadenis18.itch.io" target="_blank" rel="noopener" class="btn primary">Play on itch.io ↗</a>
+            </div>
+          </article>
+
+          <!-- 3. FIGMA / UI-UX (id="design": the nav "Design" link jumps to this row) -->
+          <article class="card" id="design">
+            <div class="card-top">
+              <span class="tag"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></i>UI / UX design</span>
+              <span class="platform">Figma</span>
+            </div>
+            <div>
+              <h3>Figma</h3>
+              <p class="desc">App and web case studies, from wireframe to clickable prototype.</p>
+            </div>
+            <div class="thumbs showcase fill">
+              <!-- Figma designs: click opens the full-size image. -->
+              <a class="thumb" data-label="images/ui-1.jpg" href="images/ui-1.jpg" target="_blank" rel="noopener" aria-label="Open full design"><img src="images/ui-1.jpg" alt="Furniro furniture store website" onerror="this.remove()"></a>
+              <a class="thumb" data-label="images/ui-2.jpg" href="images/ui-2.jpg" target="_blank" rel="noopener" aria-label="Open full design"><img src="images/ui-2.jpg" alt="Sethy logistics website" onerror="this.remove()"></a>
+              <a class="thumb" data-label="images/ui-3.jpg" href="images/ui-3.jpg" target="_blank" rel="noopener" aria-label="Open full design"><img src="images/ui-3.jpg" alt="Sound9 headphones store dashboard" onerror="this.remove()"></a>
+            </div>
+            <div class="more">
+              <a href="https://www.figma.com/design/jmfV9DT0HkGmQYkm0ENYgZ/Portfolio?node-id=1-10477&amp;t=QGVExPliB0TyvH25-1" target="_blank" rel="noopener" class="btn primary">View in Figma ↗</a>
+            </div>
+          </article>
+
+          <!-- 2. BLENDER / 3D -->
+          <article class="card">
+            <div class="card-top">
+              <span class="tag"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></i>3D art</span>
+              <span class="platform">ArtStation</span>
+            </div>
+            <div>
+              <h3>Blender</h3>
+              <p class="desc">Hard surface modeling, animation, geometry nodes and procedural materials.</p>
+            </div>
+            <!-- ArtStation projects — each row links to one artwork.
+                 Copy an <a class="artwork"> block to add more. -->
+            <div class="artworks">
+              <a class="artwork" href="https://www.artstation.com/artwork/vDryZY" target="_blank" rel="noopener">
+                <div class="thumb"><img src="https://cdnb.artstation.com/p/assets/images/images/069/117/371/medium/salca-denis-psp-1.jpg?1699380202" alt="The Mighty PSP render" onerror="this.remove()"></div>
+                <div>
+                  <div class="name">The Mighty PSP</div>
+                  <div class="meta">Hard surface modeling</div>
+                </div>
+                <span class="arrow">↗</span>
+              </a>
+              <a class="artwork" href="https://www.artstation.com/artwork/xD43v4" target="_blank" rel="noopener">
+                <div class="thumb"><img src="https://cdna.artstation.com/p/assets/images/images/069/027/192/medium/salca-denis-robot.jpg?1699194804" alt="Industrial Robot render" onerror="this.remove()"></div>
+                <div>
+                  <div class="name">Industrial Robot</div>
+                  <div class="meta">Hard surface modeling</div>
+                </div>
+                <span class="arrow">↗</span>
+              </a>
+              <a class="artwork" href="https://www.artstation.com/artwork/BX5dkk" target="_blank" rel="noopener">
+                <div class="thumb"><img src="https://cdna.artstation.com/p/assets/images/images/069/342/412/medium/salca-denis-untitled1.jpg?1699910195" alt="Excalibur render" onerror="this.remove()"></div>
+                <div>
+                  <div class="name">Excalibur</div>
+                  <div class="meta">Animation, geometry nodes &amp; node materials</div>
+                </div>
+                <span class="arrow">↗</span>
+              </a>
+            </div>
+            <div class="more">
+              <a href="https://www.artstation.com/salcadenis18" target="_blank" rel="noopener" class="btn primary">View on ArtStation ↗</a>
+            </div>
+          </article>
+
+          <!-- 5. MIDJOURNEY / AI ART -->
+          <article class="card">
+            <div class="card-top">
+              <span class="tag"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></i>AI art</span>
+              <span class="platform">Midjourney</span>
+            </div>
+            <div>
+              <h3>Midjourney</h3>
+              <p class="desc">A curated gallery of AI images and art direction.</p>
+            </div>
+            <div class="thumbs fill">
+              <!-- Midjourney previews: image from Midjourney, click opens its page. -->
+              <a class="thumb video" href="https://www.midjourney.com/jobs/23ab671c-2d57-4567-a94a-6c8cea5a4e88?index=0&amp;thread=cf5195ec-48dd-4430-8c11-b607a7595801" target="_blank" rel="noopener" aria-label="View on Midjourney"><img src="https://cdn.midjourney.com/23ab671c-2d57-4567-a94a-6c8cea5a4e88/0_0_640_N.webp" alt="Midjourney artwork 1" onerror="this.remove()"></a>
+              <a class="thumb video" href="https://www.midjourney.com/jobs/d75bdaff-c138-44f5-b08b-3f26230cb805?index=1&amp;thread=433db727-2f48-4e88-990f-dd2b8e7163b5" target="_blank" rel="noopener" aria-label="View on Midjourney"><img src="https://cdn.midjourney.com/d75bdaff-c138-44f5-b08b-3f26230cb805/0_1_640_N.webp" alt="Midjourney artwork 2" onerror="this.remove()"></a>
+              <a class="thumb video" href="https://www.midjourney.com/jobs/3c0475d7-1b51-470d-a7b2-8751b48ea54e?index=2&amp;thread=c5e8cc11-23ea-4a13-931c-a157aace3a6e" target="_blank" rel="noopener" aria-label="View on Midjourney"><img src="https://cdn.midjourney.com/3c0475d7-1b51-470d-a7b2-8751b48ea54e/0_2_640_N.webp" alt="Midjourney artwork 3" onerror="this.remove()"></a>
+            </div>
+            <div class="more">
+              <a href="https://www.midjourney.com/@nusuntdebis?tab=archive" target="_blank" rel="noopener" class="btn primary">View on Midjourney ↗</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT
+         ============================================================ -->
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <h2>Let's make something.</h2>
+        <p>Open to full-time roles, freelance projects and collaborations.</p>
+        <div class="actions">
+          <a href="mailto:salcadenis18@gmail.com" class="btn primary">salcadenis18@gmail.com</a>
+          <a href="https://www.linkedin.com/in/salc%C4%83-denis-vlad-636675244/" target="_blank" rel="noopener" class="btn">LinkedIn ↗</a>        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Salcă Denis-Vlad</footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+  </script>
+</body>
+</html>
