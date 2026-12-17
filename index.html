@@ -257,6 +257,7 @@
 
     /* YouTube channel rows */
     .channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .channels.two, .thumbs.two { grid-template-columns: repeat(2, 1fr); }
     .channel {
       display: flex; align-items: center; gap: 14px;
       background: var(--panel-2); border: 1px solid var(--line);
@@ -313,7 +314,7 @@
       .hero { padding: 64px 0 48px; }
       .grid { grid-template-columns: 1fr; }
       .card.wide { grid-column: span 1; }
-      .channels { grid-template-columns: 1fr; }
+      .channels, .channels.two { grid-template-columns: 1fr; }
       .projects, .socials { grid-template-columns: 1fr; }
       .section-head { flex-direction: column; align-items: start; }
     }
@@ -394,7 +395,7 @@
               <b>160K+</b>
               <span>subscribers across my channels</span>
             </div>
-            <div class="channels">
+            <div class="channels two">
               <!-- Channel 1 -->
               <a class="channel" href="https://www.youtube.com/channel/UC9uJWKisdLINOLAVyVudu0Q" target="_blank" rel="noopener">
                 <div class="avatar"><img src="images/aurora.heaven.jpg" alt="aurora.heaven channel avatar" onerror="this.remove()">A</div>
@@ -413,7 +414,7 @@
                 </div>
                 <span class="arrow">↗</span>
               </a>
-              <!-- Channel 3 -->
+              <!-- Channel 3 (hidden for now: remove these comment marks to show it again)
               <a class="channel" href="https://www.youtube.com/@lostpoly18-n3m" target="_blank" rel="noopener">
                 <div class="avatar"><img src="images/lost.poly.jpg" alt="Lost Poly channel avatar" onerror="this.remove()">L</div>
                 <div>
@@ -422,9 +423,10 @@
                 </div>
                 <span class="arrow">↗</span>
               </a>
+              -->
               <!-- Copy an <a class="channel"> block above to add more channels -->
             </div>
-            <div class="thumbs">
+            <div class="thumbs two">
               <!-- Video previews: YouTube thumbnail, click opens the video. To change one, replace the video ID in both links. -->
               <a class="thumb video play" href="https://www.youtube.com/watch?v=n0n6fqKaie4" target="_blank" rel="noopener" aria-label="Watch on YouTube">
                 <img src="https://i.ytimg.com/vi/n0n6fqKaie4/maxresdefault.jpg" alt="a memory you can't wake up from - Dreamcore vibes with 3D visuals (aurora.heaven)" onerror="this.remove()">
@@ -434,10 +436,12 @@
                 <img src="https://i.ytimg.com/vi/0doATM2dsO8/maxresdefault.jpg" alt="PEACE AFTER HOURS (dream.surfer)" onerror="this.remove()">
                 <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
               </a>
+              <!-- Lost Poly video (hidden for now)
               <a class="thumb video play" href="https://www.youtube.com/watch?v=QCUIxF9V1d0" target="_blank" rel="noopener" aria-label="Watch on YouTube">
                 <img src="https://i.ytimg.com/vi/QCUIxF9V1d0/maxresdefault.jpg" alt="DIGITAL DECAY - 1990s PS1 low poly horror ambient (Lost Poly)" onerror="this.remove()">
                 <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
               </a>
+              -->
             </div>
           </article>
 
